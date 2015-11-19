@@ -3,7 +3,7 @@
 
 Name:		abrt-java-connector
 Version:	1.0.6
-Release:	6%{?dist}
+Release:	9%{?dist}
 Summary:	JNI Agent library converting Java exceptions to ABRT problems
 
 Group:		System Environment/Libraries
@@ -54,6 +54,10 @@ Patch0040:	0040-Fix-a-pair-of-defects-uncovered-by-coverity.patch
 Patch0041:	0041-Make-sure-that-agent_onload-and-agent_onunload-are-p.patch
 Patch0042:	0042-Add-a-test-for-multiple-calls-of-Agent_OnLoad.patch
 Patch0043:	0043-Add-test-results-for-Linux-aarch64.patch
+Patch0044:	0044-Add-test-results-for-Linux-ppc64le.patch
+Patch0045:	0045-Update-Linux-aarch64-tests-for-rhel-7.1.patch
+Patch0046:	0046-Install-the-agent-lib-to-non-arch-specific-directory.patch
+#Patch0047:	0047-Update-the-spec-file.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -104,24 +108,34 @@ make install DESTDIR=%{buildroot}
 %{_mandir}/man5/bugzilla_format_java.conf.5*
 %{_mandir}/man5/bugzilla_formatdup_java.conf.5*
 
-# install only unversioned shared object because the package is a Java plugin
-# and not a system library but unfortunately the library must be placed in ld
-# library paths
-%{_libdir}/lib%{name}.so
-
+# Applications may use a single subdirectory under/usr/lib.
+# http://www.pathname.com/fhs/pub/fhs-2.3.html#PURPOSE22
+#
+# Java does not support multilib.
+# https://fedorahosted.org/fesco/ticket/961
+%{_prefix}/lib/abrt-java-connector
 
 %check
-make test
-
-
-%post -p /sbin/ldconfig
-
-
-%postun -p /sbin/ldconfig
+make test || {
+    cat Testing/Temporary/LastTest.log
+    exit 69
+}
 
 
 
 %changelog
+* Thu Jul 02 2015 Jakub Filak <jfilak@redhat.com> - 1.0.6-9
+- Install the library to /usr/lib/abrt-java-connector on all arches
+- Resolves: #1238578
+
+* Mon Sep 22 2014 Jakub Filak <jfilak@redhat.com> - 1.0.6-8
+- Adapt aarch64 test results to RHEL7.1
+- Resolves: #1133406
+
+* Thu Aug 21 2014 Jakub Filak <jfilak@redhat.com> - 1.0.6-7
+- Add test results for Linux-ppc64le
+- Resolves: #1125469
+
 * Tue Feb 11 2014 Jakub Filak <jfilak@redhat.com> - 1.0.6-6
 - Make sure that agent_onload and agent_onunload are processed only once
 - Add test results for Linux-aarch64

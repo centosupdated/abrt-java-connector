@@ -1,7 +1,7 @@
 From 4c6676f6bb82c3f44ac2daa5d744268c386306b1 Mon Sep 17 00:00:00 2001
 From: Jakub Filak <jfilak@redhat.com>
 Date: Wed, 5 Feb 2014 10:53:29 +0100
-Subject: [PATCH 43/43] Add test results for Linux-aarch64
+Subject: [PATCH 43/44] Add test results for Linux-aarch64
 
 Close rhbz#1044756
 ---
