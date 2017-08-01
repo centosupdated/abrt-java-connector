@@ -1,0 +1,124 @@
+From 093f33634f27718be37c96260a609e92baba9e84 Mon Sep 17 00:00:00 2001
+From: Matej Habrnal <mhabrnal@redhat.com>
+Date: Tue, 14 Feb 2017 12:51:40 +0100
+Subject: [PATCH] Update tests for rhel-7.4
+
+Signed-off-by: Matej Habrnal <mhabrnal@redhat.com>
+---
+ test/outputs/Linux-aarch64/run_test.log.in | 2 +-
+ test/outputs/Linux-armv7l/run_test.log.in  | 2 +-
+ test/outputs/Linux-ppc/run_test.log.in     | 2 +-
+ test/outputs/Linux-ppc64/run_test.log.in   | 2 +-
+ test/outputs/Linux-ppc64le/run_test.log.in | 2 +-
+ test/outputs/Linux-s390/run_test.log.in    | 2 +-
+ test/outputs/Linux-s390x/run_test.log.in   | 2 +-
+ test/outputs/run_test.log.in               | 2 +-
+ 8 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/test/outputs/Linux-aarch64/run_test.log.in b/test/outputs/Linux-aarch64/run_test.log.in
+index 4d4d3c0..02708a4 100644
+--- a/test/outputs/Linux-aarch64/run_test.log.in
++++ b/test/outputs/Linux-aarch64/run_test.log.in
+@@ -70,7 +70,7 @@ Exception in thread "main" java.net.UnknownHostException: xyzzy
+ 	at Test.main(Test.java:514) [file:@CMAKE_BINARY_DIR@/test/Test.class]
+ executable: @CMAKE_BINARY_DIR@/test/Test.class
+ Caught exception java.net.ConnectException in method java.net.PlainSocketImpl.socketConnect()
+-Exception in thread "main" java.net.ConnectException: Connection refused
++Exception in thread "main" java.net.ConnectException: Connection refused (Connection refused)
+ 	at java.net.PlainSocketImpl.socketConnect(Native Method) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/PlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+diff --git a/test/outputs/Linux-armv7l/run_test.log.in b/test/outputs/Linux-armv7l/run_test.log.in
+index 2a41f50..dd90e5c 100644
+--- a/test/outputs/Linux-armv7l/run_test.log.in
++++ b/test/outputs/Linux-armv7l/run_test.log.in
+@@ -70,7 +70,7 @@ Exception in thread "main" java.net.UnknownHostException: xyzzy
+ 	at Test.main(Test.java:514) [file:@CMAKE_BINARY_DIR@/test/Test.class]
+ executable: @CMAKE_BINARY_DIR@/test/Test.class
+ Caught exception java.net.ConnectException in method java.net.AbstractPlainSocketImpl.doConnect()
+-Exception in thread "main" java.net.ConnectException: Connection refused
++Exception in thread "main" java.net.ConnectException: Connection refused (Connection refused)
+ 	at java.net.PlainSocketImpl.socketConnect(Native Method) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/PlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+diff --git a/test/outputs/Linux-ppc/run_test.log.in b/test/outputs/Linux-ppc/run_test.log.in
+index 2a41f50..dd90e5c 100644
+--- a/test/outputs/Linux-ppc/run_test.log.in
++++ b/test/outputs/Linux-ppc/run_test.log.in
+@@ -70,7 +70,7 @@ Exception in thread "main" java.net.UnknownHostException: xyzzy
+ 	at Test.main(Test.java:514) [file:@CMAKE_BINARY_DIR@/test/Test.class]
+ executable: @CMAKE_BINARY_DIR@/test/Test.class
+ Caught exception java.net.ConnectException in method java.net.AbstractPlainSocketImpl.doConnect()
+-Exception in thread "main" java.net.ConnectException: Connection refused
++Exception in thread "main" java.net.ConnectException: Connection refused (Connection refused)
+ 	at java.net.PlainSocketImpl.socketConnect(Native Method) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/PlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+diff --git a/test/outputs/Linux-ppc64/run_test.log.in b/test/outputs/Linux-ppc64/run_test.log.in
+index 2a41f50..dd90e5c 100644
+--- a/test/outputs/Linux-ppc64/run_test.log.in
++++ b/test/outputs/Linux-ppc64/run_test.log.in
+@@ -70,7 +70,7 @@ Exception in thread "main" java.net.UnknownHostException: xyzzy
+ 	at Test.main(Test.java:514) [file:@CMAKE_BINARY_DIR@/test/Test.class]
+ executable: @CMAKE_BINARY_DIR@/test/Test.class
+ Caught exception java.net.ConnectException in method java.net.AbstractPlainSocketImpl.doConnect()
+-Exception in thread "main" java.net.ConnectException: Connection refused
++Exception in thread "main" java.net.ConnectException: Connection refused (Connection refused)
+ 	at java.net.PlainSocketImpl.socketConnect(Native Method) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/PlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+diff --git a/test/outputs/Linux-ppc64le/run_test.log.in b/test/outputs/Linux-ppc64le/run_test.log.in
+index 2a41f50..dd90e5c 100644
+--- a/test/outputs/Linux-ppc64le/run_test.log.in
++++ b/test/outputs/Linux-ppc64le/run_test.log.in
+@@ -70,7 +70,7 @@ Exception in thread "main" java.net.UnknownHostException: xyzzy
+ 	at Test.main(Test.java:514) [file:@CMAKE_BINARY_DIR@/test/Test.class]
+ executable: @CMAKE_BINARY_DIR@/test/Test.class
+ Caught exception java.net.ConnectException in method java.net.AbstractPlainSocketImpl.doConnect()
+-Exception in thread "main" java.net.ConnectException: Connection refused
++Exception in thread "main" java.net.ConnectException: Connection refused (Connection refused)
+ 	at java.net.PlainSocketImpl.socketConnect(Native Method) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/PlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+diff --git a/test/outputs/Linux-s390/run_test.log.in b/test/outputs/Linux-s390/run_test.log.in
+index 2a41f50..dd90e5c 100644
+--- a/test/outputs/Linux-s390/run_test.log.in
++++ b/test/outputs/Linux-s390/run_test.log.in
+@@ -70,7 +70,7 @@ Exception in thread "main" java.net.UnknownHostException: xyzzy
+ 	at Test.main(Test.java:514) [file:@CMAKE_BINARY_DIR@/test/Test.class]
+ executable: @CMAKE_BINARY_DIR@/test/Test.class
+ Caught exception java.net.ConnectException in method java.net.AbstractPlainSocketImpl.doConnect()
+-Exception in thread "main" java.net.ConnectException: Connection refused
++Exception in thread "main" java.net.ConnectException: Connection refused (Connection refused)
+ 	at java.net.PlainSocketImpl.socketConnect(Native Method) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/PlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+diff --git a/test/outputs/Linux-s390x/run_test.log.in b/test/outputs/Linux-s390x/run_test.log.in
+index 2a41f50..dd90e5c 100644
+--- a/test/outputs/Linux-s390x/run_test.log.in
++++ b/test/outputs/Linux-s390x/run_test.log.in
+@@ -70,7 +70,7 @@ Exception in thread "main" java.net.UnknownHostException: xyzzy
+ 	at Test.main(Test.java:514) [file:@CMAKE_BINARY_DIR@/test/Test.class]
+ executable: @CMAKE_BINARY_DIR@/test/Test.class
+ Caught exception java.net.ConnectException in method java.net.AbstractPlainSocketImpl.doConnect()
+-Exception in thread "main" java.net.ConnectException: Connection refused
++Exception in thread "main" java.net.ConnectException: Connection refused (Connection refused)
+ 	at java.net.PlainSocketImpl.socketConnect(Native Method) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/PlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+diff --git a/test/outputs/run_test.log.in b/test/outputs/run_test.log.in
+index 4d4d3c0..02708a4 100644
+--- a/test/outputs/run_test.log.in
++++ b/test/outputs/run_test.log.in
+@@ -70,7 +70,7 @@ Exception in thread "main" java.net.UnknownHostException: xyzzy
+ 	at Test.main(Test.java:514) [file:@CMAKE_BINARY_DIR@/test/Test.class]
+ executable: @CMAKE_BINARY_DIR@/test/Test.class
+ Caught exception java.net.ConnectException in method java.net.PlainSocketImpl.socketConnect()
+-Exception in thread "main" java.net.ConnectException: Connection refused
++Exception in thread "main" java.net.ConnectException: Connection refused (Connection refused)
+ 	at java.net.PlainSocketImpl.socketConnect(Native Method) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/PlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+ 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:LINENO) [jar:file:JAVA_AND_SYSTEM_SPECIFIC_PATH/rt.jar!/java/net/AbstractPlainSocketImpl.class]
+-- 
+1.8.3.1
+

@@ -3,7 +3,7 @@
 
 Name:		abrt-java-connector
 Version:	1.0.6
-Release:	9%{?dist}
+Release:	12%{?dist}
 Summary:	JNI Agent library converting Java exceptions to ABRT problems
 
 Group:		System Environment/Libraries
@@ -58,6 +58,19 @@ Patch0044:	0044-Add-test-results-for-Linux-ppc64le.patch
 Patch0045:	0045-Update-Linux-aarch64-tests-for-rhel-7.1.patch
 Patch0046:	0046-Install-the-agent-lib-to-non-arch-specific-directory.patch
 #Patch0047:	0047-Update-the-spec-file.patch
+Patch0048:	0048-Clearly-state-that-tests-cannot-be-run-under-root.patch
+Patch0049:	0049-Update-tests-for-rhel-7.4.patch
+Patch0050:	0050-Fix-a-deadlock-in-RemoteTest.patch
+Patch0051:	0051-Support-test-suite-output-files-for-multiple-Java-ve.patch
+Patch0052:	0052-Adapt-the-test-suite-to-Java-1.8.patch
+Patch0053:	0053-Decrease-the-tested-memory-limits-because-of-failure.patch
+Patch0054:	0054-Adapt-the-arm-test-outputs-to-java-1.8.patch
+Patch0055:	0055-Update-the-test-results.patch
+Patch0056:	0056-Update-the-test-results.patch
+Patch0057:	0057-Disable-ClassNotFoundException-test-again.patch
+Patch0058:	0058-Update-test-results-in-run_test.log.in.patch
+Patch0059:	0059-add-test-outputs-for-java-1.7.patch
+Patch0060:	0060-Update-tests-for-rhel-7.4-for-java-1.7.patch
 
 # git is need for '%%autosetup -S git' which automatically applies all the
 # patches above. Please, be aware that the patches must be generated
@@ -116,14 +129,36 @@ make install DESTDIR=%{buildroot}
 %{_prefix}/lib/abrt-java-connector
 
 %check
-make test || {
-    cat Testing/Temporary/LastTest.log
-    exit 69
-}
+# Run tests as root can broke your system.
+# Tests are trying to modify system files in order
+# to get permission denied exceptions.
+# https://bugzilla.redhat.com/show_bug.cgi?id=1259309
+if [ "_0" != "_$(id -u)" ]; then
+    make test || {
+        cat Testing/Temporary/LastTest.log
+        exit 69
+    }
+else
+    echo "Cannot run tests under root user.";
+    exit 1;
+fi
+
 
 
 
 %changelog
+* Mon May 15 2017 Matej Habrnal <mhabrnal@redhat.com> - 1.0.6-12
+- Fix the tests cannot be run under root
+- Resolves: #1259309
+
+* Tue May  9 2017 Matej Habrnal <mhabrnal@redhat.com> - 1.0.6-11
+- update test outputs to work with java-1.8.0-openjdk
+- Resolves: #1436776
+
+* Tue Feb 14 2017 Matej Habrnal <mhabrnal@redhat.com> - 1.0.6-10
+- Clearly state that tests cannot be run under root
+- Resolves: #1259309
+
 * Thu Jul 02 2015 Jakub Filak <jfilak@redhat.com> - 1.0.6-9
 - Install the library to /usr/lib/abrt-java-connector on all arches
 - Resolves: #1238578
