@@ -1,0 +1,26 @@
+From 478d6ee63ed8952b72e1b8f8fb993d891a75088a Mon Sep 17 00:00:00 2001
+From: Jakub Filak <jfilak@redhat.com>
+Date: Tue, 5 Nov 2013 14:27:16 +0100
+Subject: [PATCH 12/39] Completely disable logging in ThreadStressTest
+
+Related to rhbz#1055581
+---
+ test/CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
+index f322e9f..d208fdf 100644
+--- a/test/CMakeLists.txt
++++ b/test/CMakeLists.txt
+@@ -236,7 +236,7 @@ _add_test(run_cut_reason_message 2)
+ 
+ add_custom_target(
+     run_thread_stress
+-    COMMAND LD_LIBRARY_PATH=${CMAKE_BINARY_DIR}/src ${Java_JAVA_EXECUTABLE} -agentlib:${AGENT_NAME}=caught=java.lang.ArrayIndexOutOfBoundsException,output= ThreadStressTest
++    COMMAND LD_LIBRARY_PATH=${CMAKE_BINARY_DIR}/src ${Java_JAVA_EXECUTABLE} -agentlib:${AGENT_NAME}=caught=java.lang.ArrayIndexOutOfBoundsException,journald=no ThreadStressTest
+     DEPENDS ${TEST_JAVA_TARGETS}
+     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+ )
+-- 
+1.8.3.1
+
