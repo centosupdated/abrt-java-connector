@@ -3,7 +3,7 @@
 
 Name:		abrt-java-connector
 Version:	1.1.0
-Release:	15%{?dist}
+Release:	16%{?dist}
 Summary:	JNI Agent library converting Java exceptions to ABRT problems
 
 Group:		System Environment/Libraries
@@ -41,6 +41,8 @@ Patch0013: 0013-Correct-includes-for-ABRT.patch
 Patch0014: 0014-Drop-pedantic-from-CFLAGS.patch
 Patch0015: 0015-Rename-log-to-log_warning.patch
 Patch0016: 0016-Update-the-test-results.patch
+Patch0017: 0017-build-update-pkg-modules-for-systemd.patch
+Patch0018: 0018-abrt-checker-Fix-preprocessor-check.patch
 
 %description
 JNI library providing an agent capable to process both caught and uncaught
@@ -93,6 +95,10 @@ make test || {
 
 
 %changelog
+* Fri Jul 19 2019 Ernestas Kulik <ekulik@redhat.com> - 1.1.0-16
+- Add patch for #1721393
+- Add patch for https://github.com/abrt/abrt-java-connector/commit/ae2144f1674f163517f0aa18b5f1b4784c143572
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.0-15
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
